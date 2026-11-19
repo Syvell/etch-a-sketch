@@ -11,3 +11,14 @@ for(let i=0; i<16; i++) {
     }
 }
 
+
+const boxes = document.querySelectorAll(".box");
+
+boxes.forEach((box) => {
+    box.addEventListener('mouseenter', () => {
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+        box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    });
+});
