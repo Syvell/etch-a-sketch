@@ -23,10 +23,18 @@ const colorBoxes = () =>  {
 
     boxes.forEach((box) => {
         box.addEventListener('mouseenter', () => {
-            const r = Math.floor(Math.random() * 256);
-            const g = Math.floor(Math.random() * 256);
-            const b = Math.floor(Math.random() * 256);
-            box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            if(box.classList.contains('color')) {
+                const currentOpacity = parseFloat(window.getComputedStyle(box).opacity);
+                const newOpacity = Math.min(1, Math.round((currentOpacity + 0.1) * 100) / 100);
+                box.style.opacity = newOpacity;
+            } else {
+                const r = Math.floor(Math.random() * 255);
+                const g = Math.floor(Math.random() * 255);
+                const b = Math.floor(Math.random() * 255);
+                box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+                box.style.opacity = 0.1;
+                box.classList.add('color')
+            }
         });
     });
 }
